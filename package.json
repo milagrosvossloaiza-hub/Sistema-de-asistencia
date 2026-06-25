@@ -1,0 +1,19 @@
+{
+  "name": "asistencia-anti-fraude",
+  "version": "1.0.0",
+  "description": "Sistema de asistencia escolar web-based con controles anti-fraude (QR dinámico TOTP, IP auto-enlazada, GPS y huella digital).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "sqlite3": "^5.1.7"
+  },
+  "author": "Antigravity",
+  "license": "MIT"
+}

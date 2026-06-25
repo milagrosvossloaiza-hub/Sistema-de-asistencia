@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ControlAsist - Portal de Alumno</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- El Header se inyecta dinámicamente con app.js -->
+
+    <div class="teacher-grid" style="margin-top: 1.5rem;">
+
+      <!-- COLUMNA IZQUIERDA: ESCÁNER Y CAPAS DE SEGURIDAD -->
+      <div>
+        
+        <!-- CARD: Escáner de Asistencia -->
+        <div class="glass-card scanner-card">
+          <h3 class="card-title" style="margin-bottom: 0.5rem;">📷 Dar Presente</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Escanea el código QR dinámico proyectado en el pizarrón por el profesor.
+          </p>
+
+          <div id="student-notification" style="display: none; margin-top: 1rem;"></div>
+
+          <!-- Capas de Verificación Automática (Visuales) -->
+          <div class="beacon-scanning">
+            <div class="radar" id="beacon-radar">
+              <div class="radar-dot"></div>
+            </div>
+            <div class="beacon-text">
+              Red Escolar: <span id="beacon-status" class="beacon-status-ok" style="color: var(--accent-red);">Escaneando...</span>
+            </div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">
+              Fingerprint: <span id="lbl-fingerprint" style="color: var(--accent-cyan);">Calculando...</span>
+            </div>
+          </div>
+
+          <!-- Contenedor del Escáner de Cámara -->
+          <div id="reader-wrapper" style="position: relative;">
+            <div id="reader"></div>
+            <button class="btn btn-primary" id="btn-start-scanner" style="margin-top: 1rem;">
+              🎥 Activar Cámara y Escanear
+            </button>
+            <button class="btn btn-secondary" id="btn-stop-scanner" style="margin-top: 0.5rem; display: none;">
+              🚫 Detener Cámara
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- COLUMNA DERECHA: HISTORIAL DE ASISTENCIAS -->
+      <div>
+        
+        <!-- CARD: Mi Historial -->
+        <div class="glass-card" style="min-height: 400px;">
+          <h3 class="card-title">📅 Mi Historial de Asistencia</h3>
+          
+          <div id="history-placeholder" style="text-align: center; color: var(--text-muted); margin-top: 5rem;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.8rem;">📂</div>
+            <p>Aún no has registrado ninguna asistencia en este período.</p>
+          </div>
+
+          <div class="table-wrapper" id="history-table-wrapper" style="display: none;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Materia</th>
+                  <th>Curso</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body">
+                <!-- Se llena dinámicamente -->
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Carga de Scripts -->
+  <script src="/js/app.js"></script>
+  <!-- Cargamos html5-qrcode de CDN para el escaneo optimizado desde cámara -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+  <script src="/js/student.js"></script>
+</body>
+</html>
